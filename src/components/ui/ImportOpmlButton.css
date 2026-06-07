@@ -1,0 +1,49 @@
+/* =============================================
+   Import OPML Button
+   ============================================= */
+
+.import-opml {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.import-opml__btns {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.import-opml__file-input {
+  display: none;
+}
+
+.import-opml__summary {
+  font-size: var(--text-xs);
+  line-height: var(--leading-relaxed);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+}
+
+.import-opml__summary--done {
+  background-color: #f0fdf4;
+  color: var(--color-success);
+  border: 1px solid #bbf7d0;
+}
+
+.import-opml__summary--error {
+  background-color: #fef2f2;
+  color: var(--color-error);
+  border: 1px solid #fecaca;
+}
+
+@media (prefers-color-scheme: dark) {
+  .import-opml__summary--done {
+    background-color: rgba(22, 163, 74, 0.1);
+    border-color: rgba(22, 163, 74, 0.3);
+  }
+  .import-opml__summary--error {
+    background-color: rgba(220, 38, 38, 0.1);
+    border-color: rgba(220, 38, 38, 0.3);
+  }
+}

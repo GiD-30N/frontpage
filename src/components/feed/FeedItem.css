@@ -1,0 +1,167 @@
+/* =============================================
+   Feed Item
+   ============================================= */
+
+.feed-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border-subtle);
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+  background-color: var(--color-surface);
+}
+
+.feed-item:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.feed-item:hover .feed-item__actions {
+  opacity: 1;
+}
+
+.feed-item:last-child {
+  border-bottom: none;
+}
+
+/* Read state — dim the whole item */
+.feed-item--read {
+  opacity: 0.55;
+}
+
+.feed-item--read:hover {
+  opacity: 0.75;
+}
+
+/* Unread dot */
+.feed-item__unread-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-unread-indicator);
+  flex-shrink: 0;
+  margin-top: 0.35rem;
+}
+
+/* Body */
+.feed-item__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Source line */
+.feed-item__source {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+.feed-item__favicon {
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.feed-item__favicon-fallback {
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--color-bg-tertiary);
+  border-radius: 2px;
+  font-size: 0.5rem;
+  font-weight: var(--font-bold);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+.feed-item__feed-name {
+  font-weight: var(--font-medium);
+  color: var(--color-text-secondary);
+}
+
+.feed-item__sep {
+  color: var(--color-border);
+}
+
+.feed-item__time {
+  color: var(--color-text-tertiary);
+}
+
+/* Title */
+.feed-item__title {
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  color: var(--color-text-primary);
+  line-height: var(--leading-normal);
+  /* Clamp to 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Excerpt */
+.feed-item__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+  /* Clamp to 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Actions — hidden until hover */
+.feed-item__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  flex-shrink: 0;
+}
+
+.feed-item__action-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  transition: background-color 0.1s, border-color 0.1s;
+}
+
+.feed-item__action-btn:hover {
+  background-color: var(--color-bg-tertiary);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.feed-item__action-btn--active {
+  background-color: var(--color-accent-subtle);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  opacity: 1 !important;
+}
+
+/* Always show actions on touch devices */
+@media (hover: none) {
+  .feed-item__actions {
+    opacity: 1;
+  }
+}
